@@ -1,15 +1,20 @@
 ## Install
+
 Get `react-fs-explorer` from npm (or build it locally):
+
 ```sh
 npm install react-fs-explorer
 ```
+
 ## Setup provider
+
 Run files provider server and define interactions with it:
-```jsx
-import { ReactFSExplorer } from "react-fs-explorer";
+
+```tsx
+import { FSExplorer } from "react-fs-explorer";
 import "react-fs-explorer/style.css";  // import styles so everything looks pretty
 
-const provider = async (path) => {
+const provider = async (path: string) => {
   const tree = await fetch(`${STORAGE_HOST}/tree/${path}`);
   const disk = await fetch(`${STORAGE_HOST}/info/`);
 
@@ -24,15 +29,16 @@ const provider = async (path) => {
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <ReactFSExplorer provider={provider} />
+    <FSExplorer provider={provider} />
   </StrictMode>,
 );
 
 ```
+
 Alternatively, you can define static array of files and provide function that traverses them as tree:
 
-```jsx
-import { ReactFSExplorer } from "react-fs-explorer";
+```tsx
+import { FSExplorer } from "react-fs-explorer";
 import "react-fs-explorer/style.css";
 
 const files = [
@@ -69,7 +75,7 @@ const files = [
   },
 ]
 
-const provider = async (path) => {
+const provider = async (path: string) => {
   const normalized = path === "/" 
   ? "/" 
   : path.replace(/\/$/, "");
@@ -85,19 +91,23 @@ const provider = async (path) => {
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <ReactFSExplorer provider={provider} />
+    <FSExplorer provider={provider} />
   </StrictMode>,
 );
 
 ```
-Strictly speaking, `<ReactFSExplorer />` does not care where files come from as long as `provider()` supplies them in right format.  
+
+Strictly speaking, `<FSExplorer />` does not care where files come from as long as `provider()` supplies them in right format.  
+
 ## Events (Download, Upload, Create folder)
+
 You can pass event handlers and additional providers to enable some of the features
-```jsx
-import { ReactFSExplorer } from "react-fs-explorer";
+
+```tsx
+import { FSExplorer } from "react-fs-explorer";
 import "react-fs-explorer/style.css";
 
-const provider = async (path) => {
+const provider = async (path: string) => {
   const tree = await fetch(`${STORAGE_HOST}/tree/${path}`);
   const disk = await fetch(`${STORAGE_HOST}/info/`);
 
@@ -126,7 +136,7 @@ const source = (item) => {
 export default function App() {
   // passing source enables file opening in new tab
   return (
-      <ReactFSExplorer
+      <FSExplorer
         provider={provider}
         sources={source}
         previews={source}
@@ -134,8 +144,15 @@ export default function App() {
   );
 }
 ```
-Complete documentation of props can be found [here]()
+
+See [components reference](https://github.com/DLWHI/react-fs-explorer/wiki/Components#FSExplorer) for complete reference of props.
+
 ## Customization and localization
-`<ReactFSExplorer />` exposes `t` and `labels` property for user to provide localization. More about localization can be found [here]()  
-To customize apperance one can override inner class names or colors, documentation can be found [here]()
-`<ReactFSExplorer />` is built using some static building components that can be used outside of it (ex. `<ReactFilePreview />`). Complete list of components is [here]()
+
+`<FSExplorer />` exposes `t` and `labels` property for user to provide localization. See [localization reference page](https://github.com/DLWHI/react-fs-explorer/wiki/Localization)  
+To customize apperance one can override inner class names or colors, for more information, see [styles reference](https://github.com/DLWHI/react-fs-explorer/wiki/Styles)  
+`<FSExplorer />` is built using some static building components that can be used outside of it (ex. `<ReactFilePreview />`). See [components reference](https://github.com/DLWHI/react-fs-explorer/wiki/Components) for complete list.
+
+## Examples
+
+If you need server to provide you file or some example reference [there is repository](https://github.com/DLWHI/react-fs-server) that provides working example of this library and hostable server.
